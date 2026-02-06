@@ -1,0 +1,64 @@
+"use client";
+
+import { Canvas } from "@react-three/fiber";
+
+export default function Home3D() {
+  return (
+    <section style={{ height: "100vh" }}>
+      <Canvas camera={{ position: [0, 0, 5] }}>
+        <ambientLight />
+        <mesh rotation={[0.4, 0.2, 0]}>
+          <boxGeometry />
+          <meshStandardMaterial color="orange" />
+        </mesh>
+      </Canvas>
+
+      <div style={{ position: "absolute", top: 40, left: 40, color: "#fff" }}>
+        <h1>Seu imóvel começa aqui</h1>
+        <p>Uma nova experiência imobiliária</p>
+      </div>
+    </section>
+  );
+}
+"use client";
+
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls, Environment, Float } from "@react-three/drei";
+
+export default function Home3D() {
+  return (
+    <section style={{ height: "100vh", position: "relative" }}>
+      <Canvas camera={{ position: [0, 1.5, 5], fov: 50 }}>
+        <ambientLight intensity={0.5} />
+        <directionalLight position={[5, 5, 5]} intensity={1} />
+
+        <Environment preset="city" />
+
+        <Float speed={1.2} rotationIntensity={0.3}>
+          <mesh>
+            <boxGeometry args={[2, 2, 2]} />
+            <meshStandardMaterial color="#e8a23d" />
+          </mesh>
+        </Float>
+
+        <OrbitControls enableZoom={false} />
+      </Canvas>
+
+      <div
+        style={{
+          position: "absolute",
+          top: "35%",
+          left: "8%",
+          color: "white",
+          maxWidth: 420,
+        }}
+      >
+        <h1 style={{ fontSize: 42 }}>O seu imóvel começa aqui</h1>
+        <p style={{ marginTop: 12 }}>
+          Simples. Humano. Sem burocracia.
+        </p>
+      </div>
+    </section>
+  );
+}
+

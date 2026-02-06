@@ -1,0 +1,54 @@
+export default function Testimonials() {
+  return (
+    <section style={{ padding: 80 }}>
+      <h2>Quem já realizou</h2>
+
+      <blockquote>
+        “Consegui meu apartamento em poucas etapas.”  
+        <strong> — Carlos, SP</strong>
+      </blockquote>
+
+      <blockquote>
+        “Processo simples e humano.”  
+        <strong> — Mariana, RJ</strong>
+      </blockquote>
+    </section>
+  );
+}
+import Image from "next/image";
+
+export default function Testimonials() {
+  return (
+    <section style={{ padding: 80 }}>
+      <h2>Pessoas reais, histórias reais</h2>
+
+      <div style={{ display: "flex", gap: 40 }}>
+        <div>
+          <Image
+            src="/clientes/carlos.jpg"
+            alt="Carlos"
+            width={120}
+            height={120}
+          />
+          <p>
+            “Consegui meu apartamento em menos de 30 dias.”
+          </p>
+          <strong>Carlos – SP</strong>
+        </div>
+
+        <div>
+          <Image
+            src="/clientes/mariana.jpg"
+            alt="Mariana"
+            width={120}
+            height={120}
+          />
+          <p>
+            “Nunca pensei que seria tão simples.”
+          </p>
+          <strong>Mariana – RJ</strong>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,13 @@
+export default function StepFlow() {
+  return (
+    <section style={{ padding: 80 }}>
+      <h2>Você está a poucos passos do seu imóvel</h2>
+
+      <ul>
+        <li>✔ Escolha seu perfil</li>
+        <li>✔ Preencha seus dados</li>
+        <li>✔ Atendimento personalizado</li>
+      </ul>
+    </section>
+  );
+}

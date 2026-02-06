@@ -1,0 +1,99 @@
+"use client";
+
+import { useState } from "react";
+import FormStep from "@/components/FormStep";
+
+export default function LeadForm() {
+  const [status, setStatus] = useState<"solteiro" | "casado" | null>(null);
+
+  return (
+    <section style={{ padding: 80, background: "#f5f5f5" }}>
+      <h2>Vamos começar</h2>
+
+      {!status && (
+        <FormStep title="Você é:">
+          <button onClick={() => setStatus("solteiro")}>Solteiro</button>
+          <button onClick={() => setStatus("casado")}>Casado</button>
+        </FormStep>
+      )}
+
+      {status && (
+        <FormStep title="Seus dados">
+          <input placeholder="Nome" />
+          <input placeholder="WhatsApp" />
+        </FormStep>
+      )}
+
+      {status === "casado" && (
+        <FormStep title="Dados do cônjuge">
+          <input placeholder="Nome do cônjuge" />
+          <input placeholder="Renda conjunta" />
+        </FormStep>
+      )}
+
+      {status && <button>Avançar</button>}
+    </section>
+  );
+}
+"use client";
+
+import { useState } from "react";
+
+export default function LeadForm() {
+  const [status, setStatus] = useState<"solteiro" | "casado" | null>(null);
+  const [nome, setNome] = useState("");
+  const [whats, setWhats] = useState("");
+
+  function enviarWhats() {
+    if (!nome || !whats) {
+      alert("Preencha todos os campos");
+      return;
+    }
+
+    const msg = encodeURIComponent(
+      `Olá, meu nome é ${nome}. Quero saber mais sobre o imóvel.`
+    );
+
+    window.open(
+      `https://wa.me/55${whats}?text=${msg}`,
+      "_blank"
+    );
+  }
+
+  return (
+    <section style={{ padding: 80, background: "#f4f4f4" }}>
+      <h2>Vamos começar</h2>
+
+      {!status && (
+        <>
+          <button onClick={() => setStatus("solteiro")}>Sou solteiro</button>
+          <button onClick={() => setStatus("casado")}>Sou casado</button>
+        </>
+      )}
+
+      {status && (
+        <>
+          <input
+            placeholder="Seu nome"
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+          />
+
+          <input
+            placeholder="WhatsApp (DDD + número)"
+            value={whats}
+            onChange={(e) => setWhats(e.target.value)}
+          />
+
+          {status === "casado" && (
+            <input placeholder="Renda familiar" />
+          )}
+
+          <button onClick={enviarWhats}>
+            Falar com especialista
+          </button>
+        </>
+      )}
+    </section>
+  );
+}

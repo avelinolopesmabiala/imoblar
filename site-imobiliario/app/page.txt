@@ -1,0 +1,13 @@
+import Home3D fromimport Home3D from "@/sections/Home3D";
+import LeadForm from "@/sections/LeadForm";
+import Testimonials from "@/sections/Testimonials";
+
+export default function Page() {
+  return (
+    <>
+      <Home3D />
+      <LeadForm />
+      <Testimonials />
+    </>
+  );
+}
